@@ -1,8 +1,10 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import type { NextRequest } from 'next/server'
+import { emailFlowsEnabled } from '@/lib/auth/config'
 
 export async function GET(request: NextRequest) {
+  if (!emailFlowsEnabled()) redirect('/login?message=unavailable')
   const params = request.nextUrl.searchParams
 
   const code = params.get('code')
@@ -20,7 +22,7 @@ export async function GET(request: NextRequest) {
       console.error('AUTH CALLBACK ERROR:', {
         name: error.name,
         code: error.code,
-        message: error.message
+        status: error.status
       })
 
       redirect('/login?message=link')
@@ -43,7 +45,7 @@ export async function GET(request: NextRequest) {
       console.error('OTP VERIFICATION ERROR:', {
         name: error.name,
         code: error.code,
-        message: error.message
+        status: error.status
       })
 
       redirect('/login?message=link')
