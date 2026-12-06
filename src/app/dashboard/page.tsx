@@ -1,15 +1,27 @@
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
 import { logout, saveProfile } from '@/lib/auth/actions'
-import { Shell, Notice, inputClass, buttonClass, getMessage, type SearchProps } from '@/components/auth-ui'
-export default async function Dashboard({ searchParams }: SearchProps) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect('/login')
-  const [profile, details] = await Promise.all([
-    supabase.from('profiles').select('username').eq('user_id', user.id).maybeSingle(),
-    supabase.from('private_profiles').select('first_name,last_name').eq('user_id', user.id).maybeSingle(),
-  ])
-  const message = await getMessage(searchParams, {invalid:'Check your profile details.',taken:'That username is already taken.',failed:'Could not save your profile.',saved:'Profile saved.',logout_failed:'Could not sign out. Try again.'})
-  return <Shell title={profile.data ? `Welcome, @${profile.data.username}!` : 'Set up your profile'}><p className="text-sm text-slate-600">Signed in as {user.email}</p><Notice text={message}/><Notice text={profile.error || details.error ? 'Could not load profile. Confirm the SQL schema is installed.' : undefined}/><form action={saveProfile} className="space-y-4"><label className="block text-sm font-semibold">Username (3–24 letters, numbers or underscores)<input name="username" required minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" defaultValue={profile.data?.username ?? ''} className={inputClass}/></label><label className="block text-sm font-semibold">First name — private<input name="first_name" required maxLength={80} defaultValue={details.data?.first_name ?? ''} className={inputClass}/></label><label className="block text-sm font-semibold">Last name — private<input name="last_name" required maxLength={80} defaultValue={details.data?.last_name ?? ''} className={inputClass}/></label><button className={buttonClass}>Save profile</button></form><form action={logout}><button className="w-full rounded-xl border border-slate-300 p-3 font-semibold text-slate-700 hover:bg-slate-100">Log out</button></form></Shell>
+import { Shell, Notice, inputClass, buttonClass } from '@/components/auth-ui'
+import { getLearner } from '@/lib/learner/session'
+
+type Props = { searchParams: Promise<{ message?: string|string[], edit?: string|string[] }> }
+export default async function Dashboard({ searchParams }: Props) {
+  const { user, profile, details, goal } = await getLearner()
+  const params = await searchParams
+  const editing = params.edit === '1' || (typeof params.message === 'string' && ['invalid','taken','failed','logout_failed'].includes(params.message))
+  if (profile && details && !editing) redirect(goal ? '/path' : '/financial-goal')
+  const messages: Record<string,string> = { invalid:'Check your profile details.', taken:'That username is already taken.', failed:'Could not save your profile.', logout_failed:'Could not sign out. Try again.' }
+  const message = typeof params.message === 'string' && Object.hasOwn(messages,params.message) ? messages[params.message] : undefined
+  return <Shell title={profile && details ? 'Edit your profile' : 'Set up your profile!'}>
+    <div className="h-2 rounded-full bg-slate-200"><div className="h-2 w-1/2 rounded-full bg-[#1fa971]"/></div>
+    <p className="text-sm text-slate-600">Choose a public username. Your real name and email stay private.</p>
+    <Notice text={message}/>
+    <form action={saveProfile} className="space-y-4">
+      <label className="block text-sm font-semibold">Username · public<input name="username" required minLength={3} maxLength={24} pattern="[A-Za-z0-9_]+" defaultValue={profile?.username ?? ''} className={inputClass}/></label>
+      <label className="block text-sm font-semibold">First name · private<input name="first_name" required maxLength={80} defaultValue={details?.first_name ?? ''} className={inputClass}/></label>
+      <label className="block text-sm font-semibold">Last name · private<input name="last_name" required maxLength={80} defaultValue={details?.last_name ?? ''} className={inputClass}/></label>
+      <p className="text-xs text-slate-500">Signed in as {user.email}</p>
+      <button className={buttonClass}>{profile && details ? 'Save profile' : 'Continue →'}</button>
+    </form>
+    <form action={logout}><button className="w-full rounded-xl border border-slate-300 p-3 font-semibold">Log out</button></form>
+  </Shell>
 }
