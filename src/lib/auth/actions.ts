@@ -1,8 +1,8 @@
-
 'use server'
 
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { emailFlowsEnabled, siteOrigin } from '@/lib/auth/config'
 
 // ==========================================
 // VALIDATION HELPERS
@@ -36,6 +36,7 @@ function validPassword(value: string) {
 // ==========================================
 
 export async function register(form: FormData) {
+  if (!emailFlowsEnabled()) redirect('/register?message=unavailable')
   const e = email(form)
   const p = password(form)
 
@@ -49,17 +50,19 @@ export async function register(form: FormData) {
 
   const supabase = await createClient()
 
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email: e,
     password: p,
     options: {
-      emailRedirectTo: 'http://localhost:3000/auth/confirm'
+      emailRedirectTo: `${siteOrigin()}/auth/confirm`
     }
   })
 
   if (error) {
-    redirect('/register?message=failed')
+    console.error('Signup failed', { status: error.status, code: error.code })
+    redirect(error.status === 429 ? '/register?message=rate' : '/register?message=failed')
   }
+  if (data.session) redirect('/dashboard')
 
   redirect('/login?message=verify')
 }
@@ -84,10 +87,28 @@ export async function login(form: FormData) {
   })
 
   if (error) {
-    redirect('/login?message=failed')
+    console.error('Login failed', { status: error.status, code: error.code })
+    redirect(error.status === 429 ? '/login?message=rate' : '/login?message=failed')
   }
 
   redirect('/dashboard')
+}
+
+// ==========================================
+// GOOGLE OAUTH
+// ==========================================
+
+export async function googleSignIn() {
+  const supabase = await createClient()
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: `${siteOrigin()}/auth/callback`, queryParams: { prompt: 'select_account' } }
+  })
+  if (error || !data.url) {
+    console.error('Google sign-in failed', { status: error?.status, code: error?.code })
+    redirect('/login?message=oauth')
+  }
+  redirect(data.url)
 }
 
 // ==========================================
@@ -113,6 +134,7 @@ export async function logout() {
 // ==========================================
 
 export async function forgot(form: FormData) {
+  if (!emailFlowsEnabled()) redirect('/forgot-password?message=unavailable')
   const e = email(form)
 
   if (!validEmail(e)) {
@@ -123,7 +145,7 @@ export async function forgot(form: FormData) {
 
   const { error } = await supabase.auth.resetPasswordForEmail(e, {
     redirectTo:
-      'http://localhost:3000/auth/confirm?flow=recovery'
+      `${siteOrigin()}/auth/confirm?flow=recovery`
   })
 
   if (error) {
@@ -143,6 +165,7 @@ export async function forgot(form: FormData) {
 // ==========================================
 
 export async function reset(form: FormData) {
+  if (!emailFlowsEnabled()) redirect('/forgot-password?message=unavailable')
   const p = password(form)
 
   if (

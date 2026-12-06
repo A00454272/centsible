@@ -1,7 +1,27 @@
 import Link from 'next/link'
 import { login } from '@/lib/auth/actions'
+import { emailFlowsEnabled } from '@/lib/auth/config'
+import { GoogleButton } from '@/components/google-button'
 import { Shell, Notice, EmailField, PasswordField, buttonClass, linkClass, getMessage, type SearchProps } from '@/components/auth-ui'
+
 export default async function Login({ searchParams }: SearchProps) {
-  const message = await getMessage(searchParams, {failed:'Could not sign in. Check your details and verify your email.',verify:'Check your email to confirm your account, then sign in.',link:'This link is invalid or expired. Request a new link.',changed:'Password updated. Sign in with your new password.'})
-  return <Shell title="Welcome back!"><p className="text-slate-600">Log in to continue learning.</p><Notice text={message}/><form action={login} className="space-y-4"><EmailField/><PasswordField/><button className={buttonClass}>Log in</button></form><Link className={linkClass} href="/forgot-password">Forgot password?</Link><p>New to Centsible? <Link className={linkClass} href="/register">Create an account</Link></p></Shell>
+  const message = await getMessage(searchParams, {
+    failed: 'Could not sign in. Check your credentials and email confirmation.',
+    verify: 'Check your email to confirm your account, then sign in.',
+    link: 'This link is invalid or expired.',
+    changed: 'Password updated. Sign in with your new password.',
+    rate: 'Too many attempts. Try again later.',
+    oauth: 'Google sign-in did not complete. Please try again from this page.',
+    unavailable: 'Email links are unavailable in this release. Use Google or your existing password.'
+  })
+  return <Shell title="Welcome back!">
+    <p className="text-slate-600">Build financial confidence, one lesson at a time.</p>
+    <Notice text={message}/>
+    <GoogleButton/>
+    <div className="flex items-center gap-3 text-xs text-slate-500"><span className="h-px flex-1 bg-slate-200"/>Existing password account<span className="h-px flex-1 bg-slate-200"/></div>
+    <form action={login} className="space-y-4"><EmailField/><PasswordField/><button className={buttonClass}>Log in</button></form>
+    <Link className={linkClass} href="/forgot-password">{emailFlowsEnabled() ? 'Forgot password?' : 'Need help signing in?'}</Link>
+    <p>New to Centsible? <Link className={linkClass} href="/register">Create an account</Link></p>
+    <Link className="text-xs text-slate-500 hover:underline" href="/privacy">Privacy notice</Link>
+  </Shell>
 }

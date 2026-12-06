@@ -1,4 +1,4 @@
-﻿# Centsible - Development Roadmap
+# Centsible - Development Roadmap
 
 ## Project Goal
 Build a production-ready gamified financial literacy
@@ -52,16 +52,13 @@ interactive learning, rewards and social features.
 - Keep credentials outside Git.
 - Update roadmap when requirements change.
 
+## Sprint 08 release gate
+- [ ] Google OAuth verified locally and on deployment.
+- [ ] GitHub CI passes.
+- [ ] Read-only database audit and two-account authorization checks pass.
+- [ ] Vercel deployment verified and tagged v1.0.0.
 
-
-
-## Outstanding Authentication Issues
-- [ ] Resolve email confirmation callback.
-- [ ] Verify password recovery in browser.
-- [ ] Replace localhost URLs before deployment.
-- Continue using free Supabase email service.
-- No paid SMTP provider.
-
-
-
-
+## Known limitations
+- No SMTP: public email confirmation and self-service password recovery deferred. Google recovery is external.
+- Google provider setup and deployment must be completed by the operator.
+- Free-tier quotas and non-commercial hosting conditions apply.
