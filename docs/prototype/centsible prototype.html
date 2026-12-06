@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centsible — Log In</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    :root {
+      --g: #1fa971;
+      --gd: #128557;
+      --gl: #e6f7ef;
+      --ink: #16253b;
+      --mut: #6b7a90;
+      --line: #e3e8ef;
+      --red: #e5484d;
+      --rl: #fdecec;
+      --bg: #eef2f7;
+    }
+    body {
+      font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .phone {
+      width: 380px;
+      height: 760px;
+      max-width: 100%;
+      max-height: 92vh;
+      background: #fff;
+      border-radius: 44px;
+      border: 11px solid #16253b;
+      box-shadow: 0 25px 60px rgba(22, 37, 59, 0.22);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 24px;
+      background: #16253b;
+      border-radius: 0 0 16px 16px;
+      z-index: 20;
+    }
+    .screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 36px 24px 24px;
+      overflow-y: auto;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--g);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 0 var(--gd);
+      flex: none;
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mut);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .sub {
+      font-size: 14px;
+      color: var(--mut);
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .forgot-link {
+      color: var(--gd);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+    .input-field {
+      width: 100%;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input-field:focus {
+      border-color: var(--g);
+      box-shadow: 0 0 0 3px var(--gl);
+    }
+    .pwd-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pwd-wrap .input-field {
+      padding-right: 44px;
+    }
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--mut);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 8px;
+    }
+    .eye-btn:hover {
+      color: var(--ink);
+      background: #f1f5f9;
+    }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mut);
+      cursor: pointer;
+    }
+    .remember-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--g);
+      cursor: pointer;
+    }
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font: inherit;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      background: var(--g);
+      color: #fff;
+      border-bottom: 4px solid var(--gd);
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      transition: transform 0.1s;
+    }
+    .btn:active {
+      transform: translateY(2px);
+    }
+    .btn.ghost {
+      background: #fff;
+      color: var(--gd);
+      border: 2px solid var(--line);
+      border-bottom: 4px solid var(--line);
+      margin-top: 10px;
+      font-size: 14px;
+      padding: 12px;
+    }
+    .signup-prompt {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .signup-prompt p {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mut);
+      margin-bottom: 8px;
+    }
+    .btn.create-acct {
+      background: var(--gl);
+      color: var(--gd);
+      border: 2px solid var(--g);
+      border-bottom: 4px solid var(--gd);
+      font-size: 14px;
+      padding: 12px 16px;
+      margin-top: 0;
+    }
+    .error-box {
+      background: var(--rl);
+      border: 1.5px solid var(--red);
+      color: var(--red);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .success-card {
+      text-align: center;
+      margin: auto 0;
+      padding: 20px 10px;
+      animation: fadeIn 0.3s ease;
+    }
+    .check-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--gl);
+      color: var(--g);
+      border: 5px solid var(--g);
+      font-size: 40px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-float {
+      animation: floatUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .setup-banner {
+      background: linear-gradient(135deg, var(--gl) 0%, #f0fdf4 100%);
+      border: 2px solid #bbf7d0;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 16px rgba(31, 169, 113, 0.08);
+    }
+    .setup-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--g);
+      color: #fff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      box-shadow: 0 4px 0 var(--gd);
+    }
+    .badge-pub {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .badge-priv {
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--mut);
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .pb {
+      height: 10px;
+      background: var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      flex: 1;
+    }
+    .pb i {
+      display: block;
+      height: 100%;
+      background: var(--g);
+      border-radius: 8px;
+      transition: width 0.3s ease;
+    }
+    .switch-link {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gd);
+      background: none;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .switch-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="notch"></div>
+  <div class="screen" id="screen">
+    <!-- Login Form View -->
+    <div id="login-view">
+      <div class="logo-wrap">
+        <div class="logo">¢</div>
+        <div>
+          <div class="brand-title">Centsible</div>
+          <div class="brand-sub">Financial Literacy App</div>
+        </div>
+      </div>
+
+      <h1>Welcome Back!</h1>
+      <p class="sub">Log in to continue your lessons, protect your streak, and track your cents.</p>
+
+      <div class="error-box" id="error-box"></div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="username">Username or Email</label>
+          <input class="input-field" id="username" type="text" placeholder="e.g. Olayemi" autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <label for="password">Password</label>
+            <button type="button" class="forgot-link" onclick="handleForgot()">Forgot password?</button>
+          </div>
+          <div class="pwd-wrap">
+            <input class="input-field" id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+            <button type="button" class="eye-btn" id="eye-btn" onclick="togglePassword()" aria-label="Show or hide password">
+              <svg id="eye-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" id="remember" checked />
+          Keep me logged in on this device
+        </label>
+
+        <button type="submit" class="btn">LOG IN</button>
+      </form>
+
+      <div class="signup-prompt">
+        <p>First time using Centsible?</p>
+        <button type="button" class="btn create-acct" onclick="handleCreateAccount()">CREATE ACCOUNT</button>
+      </div>
+    </div>
+
+    <!-- Create Account View: Let's Set Up Your Profile -->
+    <div id="signup-view" class="anim-float" style="display: none; flex: 1; flex-direction: column;">
+      <!-- Step 1 -->
+      <div id="signup-step-1" style="display: flex; flex-direction: column; flex: 1;">
+        <div class="step-top">
+          <button type="button" class="back-btn" onclick="backToLogin()">←</button>
+          <div class="pb"><i style="width: 50%;"></i></div>
+          <span style="font-size: 12px; font-weight: 800; color: var(--mut);">1/2</span>
+        </div>
+
+        <div class="setup-banner">
+          <div class="setup-icon">✨</div>
+          <div>
+            <div style="font-weight: 900; font-size: 16px; color: var(--gd);">Let's set up your profile!</div>
+            <div style="font-size: 12px; color: var(--mut); font-weight: 700;">Pick a handle for friends and tell us your name.</div>
+          </div>
+        </div>
+
+        <div class="error-box" id="signup-error-1"></div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>Username *</span>
+            <span class="badge-pub">Public</span>
+          </div>
+          <input class="input-field" id="su-username" type="text" placeholder="e.g. Alex_Saves" />
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>First Name *</span>
+            <span class="badge-priv">Private</span>
+          </div>
+          <input class="input-field" id="su-first" type="text" placeholder="Alex" />
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>Last Name *</span>
+            <span class="badge-priv">Private</span>
+          </div>
+          <input class="input-field" id="su-last" type="text" placeholder="Morgan" />
+        </div>
+
+        <button type="button" class="btn" style="margin-top: auto;" onclick="goSignupStep2()">NEXT STEP →</button>
+        <button type="button" class="switch-link" onclick="backToLogin()">Already have an account? Log In</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="signup-step-2" style="display: none; flex-direction: column; flex: 1;">
+        <div class="step-top">
+          <button type="button" class="back-btn" onclick="goSignupStep1()">←</button>
+          <div class="pb"><i style="width: 100%;"></i></div>
+          <span style="font-size: 12px; font-weight: 800; color: var(--mut);">2/2</span>
+        </div>
+
+        <div class="setup-banner">
+          <div class="setup-icon">🔒</div>
+          <div>
+            <div style="font-weight: 900; font-size: 16px; color: var(--gd);" id="su-greeting">Nice to meet you!</div>
+            <div style="font-size: 12px; color: var(--mut); font-weight: 700;">Secure your account to save your progress.</div>
+          </div>
+        </div>
+
+        <div class="error-box" id="signup-error-2"></div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>Create Password *</span>
+            <span class="badge-priv">Private</span>
+          </div>
+          <div class="pwd-wrap">
+            <input class="input-field" id="su-password" type="password" placeholder="••••••••" />
+            <button type="button" class="eye-btn" onclick="toggleSignupPassword()" aria-label="Show or hide password">
+              <svg id="su-eye-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>Email Address</span>
+            <span style="color: var(--mut); font-size: 11px; font-weight: 700;">Optional</span>
+          </div>
+          <input class="input-field" id="su-email" type="email" placeholder="alex@example.com" />
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">
+            <span>Phone Number</span>
+            <span style="color: var(--mut); font-size: 11px; font-weight: 700;">Optional</span>
+          </div>
+          <input class="input-field" id="su-phone" type="tel" placeholder="+1 (555) 000-0000" />
+        </div>
+
+        <button type="button" class="btn" style="margin-top: auto;" onclick="completeCreateAccount()">FINISH &amp; START LEARNING 🚀</button>
+      </div>
+    </div>
+
+    <!-- Primary Financial Goal View -->
+    <div id="goal-view" class="anim-float" style="display: none; flex: 1; flex-direction: column;">
+      <div class="step-top">
+        <div class="pb"><i style="width: 35%;"></i></div>
+      </div>
+      <h1 style="font-size: 23px; line-height: 1.25;">What is your primary financial goal?</h1>
+      <p class="sub" style="margin-bottom: 14px;">We will personalize your path based on what matters to you.</p>
+      <div id="goal-options" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      <button type="button" class="btn" id="goal-next-btn" style="margin-top: auto; opacity: 0.45; cursor: not-allowed;" onclick="submitGoal()">CONTINUE</button>
+    </div>
+
+    <!-- Logged-In Confirmation View -->
+    <div id="success-view" class="success-card" style="display: none;">
+      <div class="check-circle">✓</div>
+      <h1 id="welcome-user">Welcome, @Olayemi!</h1>
+      <p class="sub" style="margin-bottom: 18px;">You are signed in and ready to learn.</p>
+      <div style="background: #f8fafc; border: 2px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 20px; display: flex; justify-content: space-around;">
+        <div>
+          <div style="font-size: 20px; font-weight: 900; color: #ff7a1a;">🔥 12</div>
+          <div style="font-size: 11px; font-weight: 800; color: var(--mut);">STREAK</div>
+        </div>
+      </div>
+      <button type="button" class="btn ghost" onclick="showLogoutConfirm()">LOG OUT</button>
+    </div>
+
+    <!-- Daily Quick Check View -->
+    <div id="daily-check-view" class="anim-float" style="display: none; flex: 1; flex-direction: column;">
+      <div class="step-top">
+        <div class="pb"><i style="width: 70%;"></i></div>
+      </div>
+
+      <div style="font-size: 12px; font-weight: 900; color: var(--g); letter-spacing: 0.04em; margin-bottom: 6px;">⚡ DAILY QUICK CHECK</div>
+      <h1 style="font-size: 22px; line-height: 1.3; margin-bottom: 16px;" id="qc-question">Rent is $900 and take-home pay is $2,400. What share goes to rent?</h1>
+
+      <div id="qc-options" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+      <button type="button" class="btn" id="qc-action-btn" style="margin-top: auto; opacity: 0.45; cursor: not-allowed;" onclick="handleDailyCheckAction()">CHECK ANSWER</button>
+    </div>
+
+    <!-- Daily Quick Check Result View -->
+    <div id="qc-result-view" class="success-card anim-float" style="display: none;">
+      <div class="check-circle" id="qcr-icon">✓</div>
+      <h1 id="qcr-title">Spot On!</h1>
+      <div id="qcr-reward" style="display: inline-block; background: #fef9c3; color: #854d0e; font-weight: 900; font-size: 14px; padding: 6px 14px; border-radius: 20px; border: 2px solid #fde047; margin: 10px 0;">¢ +5 cents earned</div>
+      <p class="sub" id="qcr-exp" style="margin-top: 8px; margin-bottom: 24px;">$900 ÷ $2,400 = 0.375, which is 37.5% (about 38%).</p>
+      <button type="button" class="btn" onclick="openPathView()">CONTINUE TO PATH</button>
+    </div>
+
+    <!-- Home Page / Learning Path View -->
+    <div id="path-view" class="anim-float" style="display: none; flex: 1; flex-direction: column; margin: -12px -8px 0;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <div style="display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 20px; border: 2px solid var(--line); color: #ff7a1a;">
+          🔥 <span id="path-streak">1</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 20px; border: 2px solid var(--line); color: #b98900;">
+          <span style="width: 16px; height: 16px; border-radius: 50%; background: #f5b800; color: #fff; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900;">¢</span>
+          <span id="path-cents">5</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span style="font-size: 12px; font-weight: 900; color: var(--gd); letter-spacing: 0.04em;">LEVEL 1 · BASICS</span>
+      </div>
+
+      <div style="position: relative; flex: 1; width: 100%; min-height: 360px;">
+        <div style="position: absolute; left: 45%; top: 86%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: #f5b800; color: #fff; font-size: 21px; font-weight: 900; display: flex; align-items: center; justify-content: center; border-bottom: 5px solid rgba(0,0,0,0.2); box-shadow: 0 0 0 6px rgba(245,184,0,0.25); cursor: pointer;" onclick="showToast('Starting Level 1: Basics!')">
+          1
+          <small style="position: absolute; left: 66px; font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap;">Basics</small>
+        </div>
+        <div style="position: absolute; left: 68%; top: 67%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: #dfe5ee; color: #a3afc0; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; border-bottom: 5px solid rgba(0,0,0,0.12);" onclick="showToast('Complete Level 1 to unlock Budgeting!')">
+          🔒
+          <small style="position: absolute; right: 66px; font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap;">Budgeting</small>
+        </div>
+        <div style="position: absolute; left: 36%; top: 48%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: #dfe5ee; color: #a3afc0; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; border-bottom: 5px solid rgba(0,0,0,0.12);" onclick="showToast('Locked level')">
+          🔒
+          <small style="position: absolute; left: 66px; font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap;">Saving</small>
+        </div>
+        <div style="position: absolute; left: 66%; top: 29%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: #dfe5ee; color: #a3afc0; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; border-bottom: 5px solid rgba(0,0,0,0.12);" onclick="showToast('Locked level')">
+          🔒
+          <small style="position: absolute; right: 66px; font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap;">Debit &amp; Credit</small>
+        </div>
+        <div style="position: absolute; left: 45%; top: 11%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: #dfe5ee; color: #a3afc0; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; border-bottom: 5px solid rgba(0,0,0,0.12);" onclick="showToast('Locked level')">
+          🔒
+          <small style="position: absolute; left: 66px; font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap;">Investing</small>
+        </div>
+      </div>
+
+      <div style="display: flex; border-top: 2px solid var(--line); padding-top: 8px; gap: 6px; margin-top: auto;">
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--gd); background: var(--gl); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openPathView()">
+          <span style="display: block; font-size: 17px;">🗺️</span>PATH
+        </div>
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--mut); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openProfileView()">
+          <span style="display: block; font-size: 17px;">👤</span>PROFILE
+        </div>
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--mut); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openFriendsView()">
+          <span style="display: block; font-size: 17px;">👥</span>FRIENDS
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile View -->
+    <div id="profile-view" class="anim-float" style="display: none; flex: 1; flex-direction: column; margin: -12px -8px 0; overflow: hidden;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex: none;">
+        <div style="display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 20px; border: 2px solid var(--line); color: #ff7a1a; pointer-events: none;">
+          🔥 <span id="prof-streak">1</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 20px; border: 2px solid var(--line); color: #b98900; pointer-events: none;">
+          <span style="width: 16px; height: 16px; border-radius: 50%; background: #f5b800; color: #fff; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900;">¢</span>
+          <span id="prof-cents">5</span>
+        </div>
+      </div>
+
+      <div style="flex: 1; overflow-y: auto; padding: 2px 4px 10px;">
+        <div style="text-align: center; pointer-events: none;">
+          <div id="prof-avatar" style="width: 76px; height: 76px; border-radius: 50%; background: var(--gl); color: var(--gd); font-size: 32px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;">U</div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <span style="font-size: 20px; font-weight: 900; color: var(--ink);" id="prof-username">@User</span>
+            <span class="badge-pub">Public</span>
+          </div>
+          <div style="font-size: 13px; color: var(--mut); font-weight: 700; margin-top: 2px; margin-bottom: 12px;">Joined Centsible Learner</div>
+        </div>
+
+        <div style="background: #f8fafc; border: 2px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; pointer-events: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <span style="font-size: 11px; font-weight: 900; color: var(--mut); letter-spacing: 0.03em;">ACCOUNT DETAILS</span>
+            <span class="badge-priv">PRIVATE</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px;">
+            <span style="color: var(--mut); font-weight: 700;">Full Name</span>
+            <span style="font-weight: 800; color: var(--ink);" id="prof-fullname">Centsible Learner</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px;">
+            <span style="color: var(--mut); font-weight: 700;">Email</span>
+            <span style="font-weight: 800; color: var(--ink);" id="prof-email">Not provided</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0 2px; font-size: 13px;">
+            <span style="color: var(--mut); font-weight: 700;">Phone</span>
+            <span style="font-weight: 800; color: var(--ink);" id="prof-phone">Not provided</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 10px; pointer-events: none;">
+          <div style="flex: 1; border: 2px solid var(--line); border-radius: 16px; padding: 12px 8px; text-align: center; background: #fff;">
+            <b style="display: block; font-size: 19px;" id="prof-levels-stat">0 / 5</b>
+            <span style="font-size: 10px; color: var(--mut); font-weight: 800; letter-spacing: 0.03em;">LEVELS DONE</span>
+          </div>
+          <div style="flex: 1; border: 2px solid var(--line); border-radius: 16px; padding: 12px 8px; text-align: center; background: #fff;">
+            <b style="display: block; font-size: 19px;" id="prof-cents-stat">5¢</b>
+            <span style="font-size: 10px; color: var(--mut); font-weight: 800; letter-spacing: 0.03em;">TOTAL CENTS</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 12px; pointer-events: none;">
+          <div style="flex: 1; border: 2px solid var(--line); border-radius: 16px; padding: 12px 8px; text-align: center; background: #fff;">
+            <b style="display: block; font-size: 19px;" id="prof-streak-stat">🔥 1</b>
+            <span style="font-size: 10px; color: var(--mut); font-weight: 800; letter-spacing: 0.03em;">DAY STREAK</span>
+          </div>
+          <div style="flex: 1; border: 2px solid var(--line); border-radius: 16px; padding: 12px 8px; text-align: center; background: #fff;">
+            <b style="display: block; font-size: 19px;" id="prof-friends-stat">0</b>
+            <span style="font-size: 10px; color: var(--mut); font-weight: 800; letter-spacing: 0.03em;">FRIENDS</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn ghost" style="color: var(--red); border-color: var(--red); background: var(--rl); margin-top: 2px; margin-bottom: 4px;" onclick="showLogoutConfirm()">LOG OUT</button>
+      </div>
+
+      <div style="display: flex; border-top: 2px solid var(--line); padding-top: 8px; gap: 6px; flex: none;">
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--mut); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openPathView()">
+          <span style="display: block; font-size: 17px;">🗺️</span>PATH
+        </div>
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--gd); background: var(--gl); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openProfileView()">
+          <span style="display: block; font-size: 17px;">👤</span>PROFILE
+        </div>
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--mut); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openFriendsView()">
+          <span style="display: block; font-size: 17px;">👥</span>FRIENDS
+        </div>
+      </div>
+    </div>
+
+    <!-- Friends View -->
+    <div id="friends-view" class="anim-float" style="display: none; flex: 1; flex-direction: column; margin: -12px -8px 0;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <div style="display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 20px; border: 2px solid var(--line); color: #ff7a1a;">
+          🔥 <span id="fr-streak">1</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; padding: 5px 11px; border-radius: 20px; border: 2px solid var(--line); color: #b98900;">
+          <span style="width: 16px; height: 16px; border-radius: 50%; background: #f5b800; color: #fff; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900;">¢</span>
+          <span id="fr-cents">5</span>
+        </div>
+      </div>
+
+      <h1 style="font-size: 22px; margin: 4px 0 8px;">Friends</h1>
+      <div id="friends-list-container" style="flex: 1; overflow-y: auto; padding-bottom: 8px;"></div>
+
+      <div style="display: flex; border-top: 2px solid var(--line); padding-top: 8px; gap: 6px; margin-top: auto;">
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--mut); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openPathView()">
+          <span style="display: block; font-size: 17px;">🗺️</span>PATH
+        </div>
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--mut); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openProfileView()">
+          <span style="display: block; font-size: 17px;">👤</span>PROFILE
+        </div>
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--gd); background: var(--gl); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openFriendsView()">
+          <span style="display: block; font-size: 17px;">👥</span>FRIENDS
+        </div>
+      </div>
+    </div>
+
+    <!-- Friend Profile View -->
+    <div id="friend-profile-view" class="anim-float" style="display: none; flex: 1; flex-direction: column; margin: -12px -8px 0;">
+      <div class="step-top" style="margin-bottom: 6px;">
+        <button type="button" class="back-btn" onclick="openFriendsView()">←</button>
+      </div>
+      <div id="friend-profile-content" style="flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center;"></div>
+      <div style="display: flex; border-top: 2px solid var(--line); padding-top: 8px; gap: 6px; margin-top: auto;">
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--mut); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openPathView()">
+          <span style="display: block; font-size: 17px;">🗺️</span>PATH
+        </div>
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--mut); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openProfileView()">
+          <span style="display: block; font-size: 17px;">👤</span>PROFILE
+        </div>
+        <div style="flex: 1; text-align: center; font-size: 11px; font-weight: 900; color: var(--gd); background: var(--gl); padding: 6px; border-radius: 12px; cursor: pointer;" onclick="openFriendsView()">
+          <span style="display: block; font-size: 17px;">👥</span>FRIENDS
+        </div>
+      </div>
+    </div>
+
+    <!-- Logout Confirmation View -->
+    <div id="logout-confirm-view" class="success-card anim-float" style="display: none;">
+      <div class="check-circle" style="background: var(--rl); color: var(--red); border-color: var(--red); font-size: 36px;">!</div>
+      <h1 style="font-size: 24px;">Are you sure you wish to logout?</h1>
+      <p class="sub" style="margin-bottom: 24px;">Your progress is safely saved to your account.</p>
+      <button type="button" class="btn" style="background: var(--red); border-bottom-color: #b91c1c;" onclick="confirmLogout()">YES, LOG OUT</button>
+      <button type="button" class="btn ghost" onclick="cancelLogout()">CANCEL</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'centsible_accounts_v1';
+  const DEMO_USER = {
+    username: 'Olayemi',
+    email: 'olayemi@centsible.app',
+    password: '1234'
+  };
+
+  function getAccounts() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const initial = { 'olayemi': DEMO_USER };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+      return initial;
+    }
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      return { 'olayemi': DEMO_USER };
+    }
+  }
+
+  const DAILY_CHECKS = [
+    {
+      q: "Rent is $900 and take-home pay is $2,400. What share goes to rent?",
+      o: ["About 25%", "About 38%", "About 50%", "About 60%"],
+      a: 1,
+      exp: "$900 ÷ $2,400 = 0.375, which is 37.5% (about 38%)."
+    },
+    {
+      q: "If you save $25 every week, how much will you have in 1 year (52 weeks) before interest?",
+      o: ["$1,000", "$1,200", "$1,300", "$1,500"],
+      a: 2,
+      exp: "25 × 52 weeks = $1,300 saved in a single year!"
+    }
+  ];
+
+  let qcIndex = 0;
+  let qcPicked = null;
+  let selectedGoal = null;
+  let earnedCents = 0;
+  let currentStreak = 0;
+  let activeAccount = DEMO_USER;
+  let lastMainView = 'path-view';
+
+  const DISCOVERABLE_FRIENDS = [
+    { name: "Cristiano_Ronaldo", level: 5, cents: 3450, streak: 64, lessons: 120 },
+    { name: "Maya_Lin", level: 4, cents: 890, streak: 22, lessons: 68 },
+    { name: "Priya_Patel", level: 3, cents: 540, streak: 15, lessons: 45 },
+    { name: "Liam_OConnor", level: 2, cents: 310, streak: 9, lessons: 30 },
+    { name: "Sofia_Reyes", level: 5, cents: 2150, streak: 41, lessons: 98 }
+  ];
+
+  let userFriends = {
+    "Jordan_P": { level: 2, cents: 210, streak: 8, lessons: 28 },
+    "Sam_A": { level: 3, cents: 380, streak: 16, lessons: 54 }
+  };
+  let friendSearchActive = false;
+  let friendSearchTerm = '';
+
+  const FINANCIAL_GOALS = [
+    "Learn to build a monthly budget",
+    "Cut unnecessary spending & save",
+    "Build a solid emergency fund",
+    "Understand credit cards & credit scores",
+    "Learn investing & long-term wealth"
+  ];
+
+  function hideAllViews() {
+    ['login-view', 'signup-view', 'goal-view', 'success-view', 'daily-check-view', 'qc-result-view', 'path-view', 'profile-view', 'friends-view', 'friend-profile-view', 'logout-confirm-view'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+  }
+
+  function openGoalQuestion() {
+    selectedGoal = null;
+    hideAllViews();
+    document.getElementById('goal-view').style.display = 'flex';
+    renderGoalOptions();
+  }
+
+  function renderGoalOptions() {
+    const container = document.getElementById('goal-options');
+    container.innerHTML = FINANCIAL_GOALS.map((g, idx) => {
+      const active = selectedGoal === g;
+      return `<div onclick="pickGoal(${idx})" style="border: 2px solid ${active ? 'var(--g)' : 'var(--line)'}; border-bottom-width: 4px; border-radius: 16px; padding: 13px 15px; font-weight: 700; font-size: 14px; background: ${active ? 'var(--gl)' : '#fff'}; color: ${active ? 'var(--gd)' : 'var(--ink)'}; cursor: pointer; transition: 0.15s;">${g}</div>`;
+    }).join('');
+    const btn = document.getElementById('goal-next-btn');
+    btn.style.opacity = selectedGoal ? '1' : '0.45';
+    btn.style.cursor = selectedGoal ? 'pointer' : 'not-allowed';
+  }
+
+  function pickGoal(idx) {
+    selectedGoal = FINANCIAL_GOALS[idx];
+    renderGoalOptions();
+  }
+
+  function submitGoal() {
+    if (!selectedGoal) return;
+    openDailyCheck();
+  }
+
+  function openDailyCheck() {
+    qcPicked = null;
+    hideAllViews();
+    document.getElementById('daily-check-view').style.display = 'flex';
+    renderDailyCheck();
+  }
+
+  function renderDailyCheck() {
+    const item = DAILY_CHECKS[qcIndex];
+    document.getElementById('qc-question').textContent = item.q;
+    const optsEl = document.getElementById('qc-options');
+    optsEl.innerHTML = item.o.map((opt, idx) => {
+      const active = qcPicked === idx;
+      return `<div onclick="pickDailyOption(${idx})" style="border: 2px solid ${active ? 'var(--g)' : 'var(--line)'}; border-bottom-width: 4px; border-radius: 16px; padding: 14px 16px; font-weight: 700; font-size: 14px; background: ${active ? 'var(--gl)' : '#fff'}; color: ${active ? 'var(--gd)' : 'var(--ink)'}; cursor: pointer; transition: 0.15s;">${opt}</div>`;
+    }).join('');
+
+    const btnEl = document.getElementById('qc-action-btn');
+    btnEl.style.opacity = qcPicked !== null ? '1' : '0.45';
+    btnEl.style.cursor = qcPicked !== null ? 'pointer' : 'not-allowed';
+  }
+
+  function pickDailyOption(idx) {
+    qcPicked = idx;
+    renderDailyCheck();
+  }
+
+  function handleDailyCheckAction() {
+    if (qcPicked === null) return;
+    const item = DAILY_CHECKS[qcIndex];
+    const isCorrect = qcPicked === item.a;
+    if (isCorrect) {
+      earnedCents += 5;
+      currentStreak = 1;
+    }
+
+    hideAllViews();
+    const resView = document.getElementById('qc-result-view');
+    const iconEl = document.getElementById('qcr-icon');
+    const titleEl = document.getElementById('qcr-title');
+    const rewardEl = document.getElementById('qcr-reward');
+    const expEl = document.getElementById('qcr-exp');
+
+    iconEl.textContent = isCorrect ? '✓' : '✕';
+    iconEl.style.background = isCorrect ? 'var(--gl)' : 'var(--rl)';
+    iconEl.style.color = isCorrect ? 'var(--g)' : 'var(--red)';
+    iconEl.style.borderColor = isCorrect ? 'var(--g)' : 'var(--red)';
+
+    titleEl.textContent = isCorrect ? 'Spot On!' : 'Not Quite';
+    rewardEl.style.display = isCorrect ? 'inline-block' : 'none';
+    expEl.textContent = item.exp;
+
+    resView.style.display = 'block';
+  }
+
+  function openPathView() {
+    lastMainView = 'path-view';
+    hideAllViews();
+    document.getElementById('path-cents').textContent = earnedCents;
+    document.getElementById('path-streak').textContent = currentStreak;
+    document.getElementById('path-view').style.display = 'flex';
+  }
+
+  function openProfileView() {
+    lastMainView = 'profile-view';
+    hideAllViews();
+    document.getElementById('prof-streak').textContent = currentStreak;
+    document.getElementById('prof-cents').textContent = earnedCents;
+    document.getElementById('prof-levels-stat').textContent = (activeAccount && activeAccount.done ? activeAccount.done : 0) + ' / 5';
+    document.getElementById('prof-cents-stat').textContent = earnedCents + '¢';
+    document.getElementById('prof-streak-stat').textContent = '🔥 ' + currentStreak;
+    document.getElementById('prof-friends-stat').textContent = Object.keys(userFriends).length;
+    const uname = activeAccount ? activeAccount.username : 'Learner';
+    const fname = activeAccount && activeAccount.firstName ? `${activeAccount.firstName} ${activeAccount.lastName || ''}`.trim() : 'Centsible Member';
+    const email = activeAccount && activeAccount.email ? activeAccount.email : 'Not provided';
+    const phone = activeAccount && activeAccount.phone ? activeAccount.phone : 'Not provided';
+    document.getElementById('prof-avatar').textContent = uname[0].toUpperCase();
+    document.getElementById('prof-username').textContent = '@' + uname;
+    document.getElementById('prof-fullname').textContent = fname;
+    document.getElementById('prof-email').textContent = email;
+    document.getElementById('prof-phone').textContent = phone;
+    document.getElementById('profile-view').style.display = 'flex';
+  }
+
+  function openFriendsView() {
+    lastMainView = 'friends-view';
+    hideAllViews();
+    document.getElementById('fr-streak').textContent = currentStreak;
+    document.getElementById('fr-cents').textContent = earnedCents;
+    document.getElementById('friends-view').style.display = 'flex';
+    renderFriendsList();
+  }
+
+  function renderFriendsList() {
+    const container = document.getElementById('friends-list-container');
+    const names = Object.keys(userFriends);
+    const q = friendSearchTerm.trim().toLowerCase();
+    const matches = q.length > 0
+      ? DISCOVERABLE_FRIENDS.filter(u => !userFriends[u.name] && u.name.toLowerCase().includes(q))
+      : [];
+    const suggestions = DISCOVERABLE_FRIENDS.filter(u => !userFriends[u.name]).slice(0, 2);
+
+    let html = friendSearchActive ? `
+      <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+        <input id="fr-search-input" class="input-field" style="padding: 9px 12px; font-size: 13px;" placeholder="Search username (e.g. Maya, Liam)" value="${friendSearchTerm}" oninput="onFriendSearch(this.value)" />
+        <button type="button" style="border: 2px solid var(--line); background: #fff; border-radius: 12px; width: 40px; cursor: pointer;" onclick="friendSearchActive=false;friendSearchTerm='';renderFriendsList()">✕</button>
+      </div>
+    ` : `
+      <div style="border: 2px solid var(--line); border-radius: 14px; padding: 9px 12px; font-size: 13px; font-weight: 800; color: var(--mut); cursor: pointer; margin-bottom: 12px;" onclick="friendSearchActive=true;renderFriendsList();setTimeout(()=>{const i=document.getElementById('fr-search-input');if(i)i.focus();},10);">
+        🔍 Search learners to add...
+      </div>
+    `;
+
+    if (matches.length > 0) {
+      html += `<div style="font-size: 11px; font-weight: 800; color: var(--mut); margin-bottom: 6px;">SEARCH RESULTS</div>`;
+      html += matches.map(u => `
+        <div style="display: flex; align-items: center; gap: 10px; background: var(--gl); border-radius: 14px; padding: 9px 12px; margin-bottom: 6px;">
+          <div style="width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--gd); font-weight: 900; display: flex; align-items: center; justify-content: center;">${u.name[0]}</div>
+          <div>
+            <b style="font-size: 14px;">${u.name}</b>
+            <div style="font-size: 12px; color: var(--mut); font-weight: 700;">Level ${u.level} · ${u.cents}¢</div>
+          </div>
+          <button type="button" style="margin-left: auto; width: 30px; height: 30px; border-radius: 50%; background: var(--g); color: #fff; border: none; font-size: 19px; font-weight: 900; cursor: pointer;" onclick="addNewFriend('${u.name}')">+</button>
+        </div>
+      `).join('');
+    } else if (q.length > 0) {
+      html += `<div style="font-size: 12px; color: var(--mut); text-align: center; padding: 8px 0;">No learners found matching "${friendSearchTerm}"</div>`;
+    }
+
+    html += `<div style="font-size: 11px; font-weight: 800; color: var(--mut); margin: 6px 0;">YOUR FRIENDS (${names.length})</div>`;
+    if (names.length === 0) {
+      html += `<div style="font-size: 12px; color: var(--mut); text-align: center; padding: 10px 0;">No friends yet. Add a suggested learner below!</div>`;
+    } else {
+      html += names.map(n => {
+        const f = userFriends[n];
+        return `
+          <div onclick="openFriendProfile('${n}')" style="display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-bottom: 1px solid var(--line); cursor: pointer;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--gl); color: var(--gd); font-weight: 900; display: flex; align-items: center; justify-content: center;">${n[0]}</div>
+            <div>
+              <b style="font-size: 14px;">${n}</b>
+              <div style="font-size: 12px; color: var(--mut); font-weight: 700;">Level ${f.level} · ${f.lessons} lessons</div>
+            </div>
+            <span style="margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: var(--gl); color: var(--gd); font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center;">✓</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (!friendSearchActive && suggestions.length > 0) {
+      html += `<div style="font-size: 11px; font-weight: 800; color: var(--mut); margin: 14px 0 6px;">SUGGESTED LEARNERS</div>`;
+      html += suggestions.map(u => `
+        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line);">
+          <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--gl); color: var(--gd); font-weight: 900; display: flex; align-items: center; justify-content: center;">${u.name[0]}</div>
+          <div>
+            <b style="font-size: 13px;">${u.name}</b>
+            <div style="font-size: 11px; color: var(--mut); font-weight: 700;">Level ${u.level} · 🔥 ${u.streak}d</div>
+          </div>
+          <button type="button" style="margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: var(--g); color: #fff; border: none; font-size: 18px; font-weight: 900; cursor: pointer;" onclick="addNewFriend('${u.name}')">+</button>
+        </div>
+      `).join('');
+    }
+
+    container.innerHTML = html;
+  }
+
+  function onFriendSearch(val) {
+    friendSearchTerm = val;
+    renderFriendsList();
+    const inp = document.getElementById('fr-search-input');
+    if (inp) {
+      inp.focus();
+      inp.setSelectionRange(val.length, val.length);
+    }
+  }
+
+  function addNewFriend(name) {
+    const found = DISCOVERABLE_FRIENDS.find(u => u.name === name);
+    if (!found) return;
+    userFriends[name] = { level: found.level, cents: found.cents, streak: found.streak, lessons: found.lessons };
+    friendSearchTerm = '';
+    friendSearchActive = false;
+    renderFriendsList();
+    showToast(`${name} added to friends!`);
+  }
+
+  function openFriendProfile(name) {
+    const f = userFriends[name];
+    if (!f) return;
+    hideAllViews();
+    document.getElementById('friend-profile-view').style.display = 'flex';
+    document.getElementById('friend-profile-content').innerHTML = `
+      <div style="width: 82px; height: 82px; border-radius: 50%; background: var(--gl); color: var(--gd); font-size: 34px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">${name[0]}</div>
+      <h2 style="font-size: 21px; font-weight: 900; margin-bottom: 2px;">${name}</h2>
+      <div style="font-size: 13px; color: var(--mut); font-weight: 700; margin-bottom: 14px;">Active Learner</div>
+      <div style="display: flex; gap: 10px; width: 100%; margin-bottom: 10px;">
+        <div style="flex: 1; border: 2px solid var(--line); border-radius: 16px; padding: 12px 8px;">
+          <b style="display: block; font-size: 19px;">🔥 ${f.streak}</b>
+          <span style="font-size: 11px; color: var(--mut); font-weight: 800;">DAY STREAK</span>
+        </div>
+        <div style="flex: 1; border: 2px solid var(--line); border-radius: 16px; padding: 12px 8px;">
+          <b style="display: block; font-size: 19px;">${f.cents}¢</b>
+          <span style="font-size: 11px; color: var(--mut); font-weight: 800;">CENTS</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; width: 100%; margin-bottom: 14px;">
+        <div style="flex: 1; border: 2px solid var(--line); border-radius: 16px; padding: 12px 8px;">
+          <b style="display: block; font-size: 19px;">Level ${f.level}</b>
+          <span style="font-size: 11px; color: var(--mut); font-weight: 800;">CURRENT LEVEL</span>
+        </div>
+        <div style="flex: 1; border: 2px solid var(--line); border-radius: 16px; padding: 12px 8px;">
+          <b style="display: block; font-size: 19px;">${f.lessons}</b>
+          <span style="font-size: 11px; color: var(--mut); font-weight: 800;">LESSONS</span>
+        </div>
+      </div>
+      <button type="button" class="btn ghost" style="color: var(--red); border-color: var(--red); background: var(--rl); margin-top: auto; margin-bottom: 12px;" onclick="removeExistingFriend('${name}')">REMOVE FRIEND</button>
+    `;
+  }
+
+  function removeExistingFriend(name) {
+    delete userFriends[name];
+    openFriendsView();
+    showToast(`Removed ${name} from friends`);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function togglePassword() {
+    const pwdInput = document.getElementById('password');
+    const icon = document.getElementById('eye-icon');
+    const isHidden = pwdInput.type === 'password';
+    pwdInput.type = isHidden ? 'text' : 'password';
+    icon.innerHTML = isHidden
+      ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+      : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+  }
+
+  function handleForgot() {
+    const userVal = document.getElementById('username').value.trim();
+    if (!userVal) {
+      showToast('Enter your username or email first');
+      return;
+    }
+    showToast('Password reset link sent to your email!');
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const userVal = document.getElementById('username').value.trim();
+    const passVal = document.getElementById('password').value.trim();
+    const errBox = document.getElementById('error-box');
+
+    if (!userVal || !passVal) {
+      errBox.textContent = 'Please enter both your username/email and password.';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    const accounts = getAccounts();
+    const query = userVal.toLowerCase();
+    const matched = Object.values(accounts).find(
+      u => u.username.toLowerCase() === query || (u.email && u.email.toLowerCase() === query)
+    );
+
+    if (!matched || matched.password !== passVal) {
+      errBox.textContent = 'Invalid username/email or password. Try the demo account!';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    errBox.style.display = 'none';
+    activeAccount = matched;
+    earnedCents = 145;
+    currentStreak = 12;
+    openPathView();
+    showToast(`Welcome back, @${matched.username}!`);
+  }
+
+  function showLogoutConfirm() {
+    hideAllViews();
+    document.getElementById('logout-confirm-view').style.display = 'block';
+  }
+
+  function cancelLogout() {
+    if (lastMainView === 'profile-view') {
+      openProfileView();
+    } else if (lastMainView === 'friends-view') {
+      openFriendsView();
+    } else {
+      openPathView();
+    }
+  }
+
+  function confirmLogout() {
+    document.getElementById('password').value = '';
+    selectedGoal = null;
+    earnedCents = 0;
+    currentStreak = 0;
+    hideAllViews();
+    document.getElementById('login-view').style.display = 'block';
+    showToast('Logged out');
+  }
+
+  function handleCreateAccount() {
+    document.getElementById('error-box').style.display = 'none';
+    document.getElementById('signup-error-1').style.display = 'none';
+    document.getElementById('signup-error-2').style.display = 'none';
+    document.getElementById('login-view').style.display = 'none';
+    document.getElementById('signup-view').style.display = 'flex';
+    document.getElementById('signup-step-1').style.display = 'flex';
+    document.getElementById('signup-step-2').style.display = 'none';
+  }
+
+  function backToLogin() {
+    document.getElementById('signup-view').style.display = 'none';
+    document.getElementById('login-view').style.display = 'block';
+  }
+
+  function goSignupStep1() {
+    document.getElementById('signup-step-2').style.display = 'none';
+    document.getElementById('signup-step-1').style.display = 'flex';
+  }
+
+  function goSignupStep2() {
+    const username = document.getElementById('su-username').value.trim();
+    const first = document.getElementById('su-first').value.trim();
+    const last = document.getElementById('su-last').value.trim();
+    const err1 = document.getElementById('signup-error-1');
+
+    if (!username || !first || !last) {
+      err1.textContent = 'Please fill in your username, first name, and last name.';
+      err1.style.display = 'block';
+      return;
+    }
+
+    const accounts = getAccounts();
+    if (accounts[username.toLowerCase()]) {
+      err1.textContent = 'That username is already taken. Try another!';
+      err1.style.display = 'block';
+      return;
+    }
+
+    err1.style.display = 'none';
+    document.getElementById('su-greeting').textContent = `Nice to meet you, ${first}!`;
+    document.getElementById('signup-step-1').style.display = 'none';
+    document.getElementById('signup-step-2').style.display = 'flex';
+  }
+
+  function toggleSignupPassword() {
+    const pwdInput = document.getElementById('su-password');
+    const icon = document.getElementById('su-eye-icon');
+    const isHidden = pwdInput.type === 'password';
+    pwdInput.type = isHidden ? 'text' : 'password';
+    icon.innerHTML = isHidden
+      ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+      : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+  }
+
+  function completeCreateAccount() {
+    const username = document.getElementById('su-username').value.trim();
+    const firstName = document.getElementById('su-first').value.trim();
+    const lastName = document.getElementById('su-last').value.trim();
+    const password = document.getElementById('su-password').value.trim();
+    const email = document.getElementById('su-email').value.trim();
+    const phone = document.getElementById('su-phone').value.trim();
+    const err2 = document.getElementById('signup-error-2');
+
+    if (!password || password.length < 4) {
+      err2.textContent = 'Please create a password with at least 4 characters.';
+      err2.style.display = 'block';
+      return;
+    }
+
+    err2.style.display = 'none';
+    const newAcct = { username, firstName, lastName, password, email, phone };
+    const accounts = getAccounts();
+    accounts[username.toLowerCase()] = newAcct;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
+    activeAccount = newAcct;
+    userFriends = {};
+
+    openGoalQuestion();
+    showToast(`Profile created for @${username}!`);
+  }
+</script>
+</body>
+</html>

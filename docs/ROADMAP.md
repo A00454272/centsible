@@ -18,7 +18,7 @@ interactive learning, rewards and social features.
 ## Development Sprints
 
 - [x] Sprint 01 - Project Foundation
-- [ ] Sprint 02 - Backend, Database and Authentication
+- [x] Sprint 02 - Backend, Database and Authentication (core implementation; email issues deferred)
 - [ ] Sprint 03 - UI, Navigation and Onboarding
 - [ ] Sprint 04 - Learning Path, Lessons and Quizzes
 - [ ] Sprint 05 - Gamification and Progress
@@ -51,4 +51,14 @@ interactive learning, rewards and social features.
 - Maintain essential security checks.
 - Keep credentials outside Git.
 - Update roadmap when requirements change.
+
+
+
+
+## Outstanding Authentication Issues
+- [ ] Resolve email confirmation callback.
+- [ ] Verify password recovery in browser.
+- [ ] Replace localhost URLs before deployment.
+- Continue using free Supabase email service.
+- No paid SMTP provider.
 
