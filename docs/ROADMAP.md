@@ -22,8 +22,8 @@ interactive learning, rewards and social features.
 - [x] Sprint 03 - UI, Navigation and Onboarding
 - [x] Sprint 04 - Learning Path, Lessons and Quizzes
 - [x] Sprint 05 - Gamification and Progress
-- [ ] Sprint 06 - Profiles and Friends
-- [ ] Sprint 07 - Administration
+- [x] Sprint 06 - Profiles and Friends
+- [x] Sprint 07 - Administration
 - [ ] Sprint 08 - Final Integration and Deployment
 
 ## Additional Requirements
@@ -61,6 +61,7 @@ interactive learning, rewards and social features.
 - [ ] Replace localhost URLs before deployment.
 - Continue using free Supabase email service.
 - No paid SMTP provider.
+
 
 
 
