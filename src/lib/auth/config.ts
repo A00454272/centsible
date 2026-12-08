@@ -16,3 +16,8 @@ export function siteOrigin() {
 export function emailFlowsEnabled() {
   return process.env.CENTSIBLE_ENABLE_EMAIL_FLOWS === 'true'
 }
+
+// Independent of email-based password recovery.
+export function passwordSignupEnabled() {
+  return process.env.CENTSIBLE_ENABLE_PASSWORD_SIGNUP === 'true'
+}

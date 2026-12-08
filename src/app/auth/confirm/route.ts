@@ -1,16 +1,17 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import type { NextRequest } from 'next/server'
-import { emailFlowsEnabled } from '@/lib/auth/config'
+import { emailFlowsEnabled, passwordSignupEnabled } from '@/lib/auth/config'
 
 export async function GET(request: NextRequest) {
-  if (!emailFlowsEnabled()) redirect('/login?message=unavailable')
   const params = request.nextUrl.searchParams
 
   const code = params.get('code')
   const token_hash = params.get('token_hash')
   const type = params.get('type')
   const flow = params.get('flow')
+  const recovery = flow === 'recovery' || type === 'recovery'
+  if (recovery ? !emailFlowsEnabled() : !passwordSignupEnabled()) redirect('/login?message=unavailable')
 
   const supabase = await createClient()
 

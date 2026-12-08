@@ -2,7 +2,10 @@
 
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
-import { emailFlowsEnabled, siteOrigin } from '@/lib/auth/config'
+import { emailFlowsEnabled, passwordSignupEnabled, siteOrigin } from '@/lib/auth/config'
+
+import { lookupLoginEmail } from '@/lib/auth/username-login'
+import { recentGoogleSession } from '@/lib/auth/google-password'
 
 // ==========================================
 // VALIDATION HELPERS
@@ -36,7 +39,7 @@ function validPassword(value: string) {
 // ==========================================
 
 export async function register(form: FormData) {
-  if (!emailFlowsEnabled()) redirect('/register?message=unavailable')
+  if (!passwordSignupEnabled()) redirect('/register?message=unavailable')
   const e = email(form)
   const p = password(form)
 
@@ -72,26 +75,37 @@ export async function register(form: FormData) {
 // ==========================================
 
 export async function login(form: FormData) {
-  const e = email(form)
+  const identifier = field(form, 'identifier').trim()
   const p = password(form)
-
-  if (!validEmail(e) || !p || p.length > 128) {
+  const isEmail = validEmail(identifier)
+  if ((!isEmail && !/^[A-Za-z0-9_]{3,24}$/.test(identifier)) || !p || p.length > 128) {
     redirect('/login?message=failed')
   }
 
+  const e = isEmail ? identifier : await lookupLoginEmail(identifier)
+  if (!e) redirect('/login?message=failed')
   const supabase = await createClient()
-
-  const { error } = await supabase.auth.signInWithPassword({
-    email: e,
-    password: p
-  })
-
+  const { error } = await supabase.auth.signInWithPassword({ email: e, password: p })
   if (error) {
     console.error('Login failed', { status: error.status, code: error.code })
     redirect(error.status === 429 ? '/login?message=rate' : '/login?message=failed')
   }
-
   redirect('/dashboard')
+}
+
+// Set or replace a password only after recent verified Google authentication.
+// This is not an unauthenticated reset or an email verification bypass.
+export async function setGooglePassword(form: FormData) {
+  const supabase = await createClient()
+  if (!(await recentGoogleSession(supabase))) redirect('/account/password?message=reauth')
+  const p = password(form)
+  if (!validPassword(p) || p !== field(form, 'confirm')) redirect('/account/password?message=invalid')
+  const { error } = await supabase.auth.updateUser({ password: p })
+  if (error) {
+    console.error('Password setup failed', { status: error.status, code: error.code })
+    redirect('/account/password?message=failed')
+  }
+  redirect('/account/password?message=saved')
 }
 
 // ==========================================
