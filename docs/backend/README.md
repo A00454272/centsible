@@ -9,3 +9,7 @@ Use the read-only `05-release-audit.sql` to inspect grants/RLS/functions, then c
 ### Curriculum expansion
 
 After the original schema scripts, run `06-dynamic-levels.sql` once. See `06-dynamic-levels.md`. The updated `05-release-audit.sql` is read-only.
+
+## Final quality improvements
+
+Apply `08-quality-improvements.sql` after `07-username-login.sql` on an existing database. It adds opt-in goal sharing, clears consent when the goal changes, and serializes outgoing friend requests. Run `09-quality-audit.sql` for read-only checks. See [Quality release guide](../QUALITY_RELEASE.md).

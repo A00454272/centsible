@@ -5,7 +5,7 @@ import { isUnlocked, loadLearning } from '@/lib/learning/data'
 
 // Follow the prototype: the journey starts at the bottom and climbs upward.
 export default async function PathPage() {
-  const { profile, lessons, results, stats, dailyResult, levels: catalog } = await loadLearning()
+  const { profile, lessons, results, stats, dailyResult, goal, levels: catalog } = await loadLearning()
   const completedIds = new Set(results.filter(r => r.completed_at).map(r => r.lesson_id))
   const levels = catalog.map(({name,level_no}) => {
     const group = lessons.filter(lesson => lesson.level_no === level_no)
@@ -19,6 +19,8 @@ export default async function PathPage() {
   const pattern = [{x:40,side:'right'},{x:66,side:'left'},{x:34,side:'right'},{x:65,side:'left'}] as const
   const positions = levels.map((_,i)=>({...pattern[i%pattern.length],y:height-52-i*88}))
   const current = levels.find(level => level.next)
+  const goalLevels: Record<string,number> = {budget:2,spending:2,emergency:3,credit:4,investing:5}
+  const recommended = levels.find(level => level.number === goalLevels[goal?.goal_id ?? ''])
   const finished = lessons.length > 0 && levels.every(level => level.done)
   const progress = lessons.length ? Math.min(100, Math.max(0, stats.lessons / lessons.length * 100)) : 0
 
@@ -37,6 +39,12 @@ export default async function PathPage() {
         <span aria-hidden="true" className="font-bold text-[#128557]">→</span>
       </Link>
 
+      {recommended && <section className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+        <p className="text-xs font-extrabold uppercase tracking-wide text-[#128557]">Recommended for your goal</p>
+        <p className="mt-1 font-bold">Level {recommended.number} · {recommended.name}</p>
+        <p className="mt-1 text-sm text-slate-600">{recommended.done ? 'You completed this level. Review it anytime.' : recommended.target ? 'Continue here to work toward your goal.' : 'Complete the earlier lessons to unlock this recommendation.'}</p>
+        {recommended.target && <Link className="mt-2 inline-block font-bold text-[#128557] underline" href={`/lessons/${recommended.target.id}`}>{recommended.done ? 'Review lesson' : 'Continue learning'} →</Link>}
+      </section>}
       <section aria-labelledby="journey-heading" className="mt-6">
         <div className="flex items-start justify-between gap-3">
           <div>

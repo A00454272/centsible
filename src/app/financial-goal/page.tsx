@@ -10,7 +10,7 @@ export default async function FinancialGoal({ searchParams }: SearchProps) {
   const message = await getMessage(searchParams, { invalid:'Select a valid financial goal.', failed:'Could not save your goal. Try again.' })
   return <Shell title="What is your primary financial goal?">
     <div className="h-2 rounded-full bg-[#1fa971]"/>
-    <p className="text-sm text-slate-600">We will personalize your path based on what matters to you.</p>
+    <p className="text-sm text-slate-600">We will highlight a recommended level for your goal. Complete the earlier lessons to unlock it in sequence.</p>
     <Notice text={message ?? (error ? 'Could not load goals. Verify the onboarding SQL.' : undefined)}/>
     <form action={saveGoal} className="space-y-3">
       <fieldset className="space-y-3"><legend className="sr-only">Choose your financial goal</legend>

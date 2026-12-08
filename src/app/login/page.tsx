@@ -6,8 +6,8 @@ import { Shell, Notice, inputClass, PasswordField, buttonClass, linkClass, getMe
 
 export default async function Login({ searchParams }: SearchProps) {
   const message = await getMessage(searchParams, {
-    failed: 'Could not sign in. Check your credentials and account confirmation.',
-    verify: 'Check your email to confirm your account, then sign in.',
+    failed: 'Could not sign in. Check your email or username and password.',
+    verify: 'Account created without an active session. Contact the project operator if you cannot sign in.',
     link: 'This link is invalid or expired.',
     changed: 'Password updated. Sign in with your new password.',
     rate: 'Too many attempts. Try again later.',

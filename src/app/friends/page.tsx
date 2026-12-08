@@ -3,7 +3,7 @@ import { requireOnboarded } from '@/lib/learner/session'
 import { LearnerShell } from '@/components/learner-ui'
 import { changeFriend } from '@/lib/social/actions'
 
-type Learner = { user_id:string; username:string; relation:'friend'|'incoming'|'outgoing'|'none'; lessons:number|null; levels:number|null; cents:number|null; streak:number|null }
+type Learner = { user_id:string; username:string; relation:'friend'|'incoming'|'outgoing'|'none'; lessons:number|null; levels:number|null; cents:number|null; streak:number|null; shared_goal?:string|null }
 const button = 'rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-[#128557] hover:bg-green-50'
 function FriendButton({target,action,label}:{target:string;action:string;label:string}) {
   return <form action={changeFriend}><input type="hidden" name="target" value={target}/><input type="hidden" name="action" value={action}/><button className={button}>{label}</button></form>
@@ -14,7 +14,7 @@ function LearnerCard({learner:l,totalLevels}:{learner:Learner;totalLevels:number
     {l.relation==='incoming'&&<><FriendButton target={l.user_id} action="accept" label="Accept"/><FriendButton target={l.user_id} action="reject" label="Decline"/></>}
     {l.relation==='outgoing'&&<FriendButton target={l.user_id} action="cancel" label="Cancel"/>}
     {l.relation==='friend'&&<FriendButton target={l.user_id} action="remove" label="Remove"/>}
-  </div>{l.relation==='friend'&&<details className="mt-3 rounded-xl bg-slate-50 p-3"><summary className="cursor-pointer text-sm font-bold text-[#128557]">View learner profile</summary><div className="mt-3 grid grid-cols-2 gap-2 text-sm"><span>🔥 {l.streak} day streak</span><span>¢ {l.cents} virtual cents</span><span>{l.lessons} lessons</span><span>{l.levels}/{totalLevels} levels</span></div></details>}</article>
+  </div>{l.relation==='friend'&&<details className="mt-3 rounded-xl bg-slate-50 p-3"><summary className="cursor-pointer text-sm font-bold text-[#128557]">View learner profile</summary><div className="mt-3 grid grid-cols-2 gap-2 text-sm"><span>🔥 {l.streak} day streak</span><span>¢ {l.cents} virtual cents</span><span>{l.lessons} lessons</span><span>{l.levels}/{totalLevels} levels</span></div>{l.shared_goal && <p className="mt-3 border-t border-slate-200 pt-3 text-sm"><strong>Shared financial goal:</strong> {l.shared_goal}</p>}</details>}</article>
 }
 export default async function FriendsPage({searchParams}:{searchParams:Promise<{q?:string|string[];message?:string|string[]}>}) {
   const {supabase}=await requireOnboarded()
