@@ -108,6 +108,32 @@ export async function setGooglePassword(form: FormData) {
   redirect('/account/password?message=saved')
 }
 
+// Reauthenticate with the current password before changing it. No email reset.
+export async function changeAccountPassword(form: FormData) {
+  const supabase = await createClient()
+  const { data: { user }, error: userError } = await supabase.auth.getUser()
+  if (userError || !user?.email) redirect('/login')
+  const current = field(form, 'current_password')
+  const next = password(form)
+  if (!current || current.length > 128 || !validPassword(next) || next !== field(form, 'confirm') || current === next) redirect('/account/password?message=invalid_change')
+  const { data, error } = await supabase.auth.signInWithPassword({ email: user.email, password: current })
+  if (error || !data.session || !data.user) redirect('/account/password?message=current_failed')
+  if (data.user.id !== user.id) {
+    await supabase.auth.signOut({scope:'local'})
+    redirect('/login?message=failed')
+  }
+  const attributes = { password: next, current_password: current }
+  const { error: updateError } = await supabase.auth.updateUser(attributes)
+  if (updateError) {
+    console.error('Password change failed', { status: updateError.status, code: updateError.code })
+    redirect('/account/password?message=failed')
+  }
+  // Remove other refresh sessions after a credential change; existing JWTs expire normally.
+  const {error: signOutError} = await supabase.auth.signOut({scope:'others'})
+  if (signOutError) redirect('/account/password?message=saved_sessions')
+  redirect('/account/password?message=saved')
+}
+
 // ==========================================
 // GOOGLE OAUTH
 // ==========================================
