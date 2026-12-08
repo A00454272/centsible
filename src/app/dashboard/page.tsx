@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
-import { logout, saveProfile } from '@/lib/auth/actions'
+import Link from 'next/link'
+import { saveProfile } from '@/lib/auth/actions'
 import { Shell, Notice, inputClass, buttonClass } from '@/components/auth-ui'
 import { getLearner } from '@/lib/learner/session'
 
@@ -22,6 +23,6 @@ export default async function Dashboard({ searchParams }: Props) {
       <p className="text-xs text-slate-500">Signed in as {user.email}</p>
       <button className={buttonClass}>{profile && details ? 'Save profile' : 'Continue →'}</button>
     </form>
-    <form action={logout}><button className="w-full rounded-xl border border-slate-300 p-3 font-semibold">Log out</button></form>
+    <Link href="/account/logout?from=dashboard" className="block w-full rounded-xl border border-slate-300 p-3 text-center font-semibold">Log out</Link>
   </Shell>
 }
